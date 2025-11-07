@@ -5,33 +5,30 @@ import 'express-async-errors'
 import express from 'express'
 const app = express();
 
-// inbuilt module
-import  { dirname } from 'path'
-import { fileURLToPath } from 'url'
-
 // security modules
 import cors from 'cors'
 import morgan from 'morgan'
 
 // project modules
-import { connectDB } from './db/connect.js'
-import movieRouter from './routes/movieRoute.js'
-import { notFound } from './middleware/not-found.js'
-import { errorMiddleware }  from './middleware/error-middleware.js'
+import { connectDB } from './db/connect'
+import movieRouter from './routes/movieRoute'
+import { notFound } from './middleware/not-found'
+import { errorMiddleware }  from './middleware/error-middleware'
 
 app.use(express.json())
 app.use(express.urlencoded({ extended: false }))
-const filename = fileURLToPath(import.meta.url);
 
 app.use(cors()) 
 app.use(morgan('tiny'))
 
 app.use('/api/v1/trendingMovies', movieRouter)
 
-app.use(express.static(dirname(filename) + '/public'));
+app.use(express.static(process.cwd() + '/public'));
+
+console.log(process.cwd())
 
 app.get('*', (req, res) => {
-  res.sendFile(dirname(filename) + '/public/index.html')
+  res.sendFile(process.cwd() + '/public/index.html')
 })
 
 // error middlewares

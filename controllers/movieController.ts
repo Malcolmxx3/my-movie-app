@@ -1,7 +1,7 @@
 import { Request, Response } from 'express'
 import { StatusCodes } from 'http-status-codes'
-import { NotFoundError } from '../errors/index.js'
-import Movie from '../models/Movie.js'
+import { NotFoundError } from '../errors'
+import Movie from '../models/Movie'
 
 const getTrendingMovies = async (req: Request, res: Response) => {
 

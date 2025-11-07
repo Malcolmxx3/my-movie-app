@@ -1,5 +1,5 @@
 import { StatusCodes } from "http-status-codes";
-import { CustomError } from './custom-error.js'
+import { CustomError } from './custom-error'
 
 export class BadRequestError extends CustomError {
   statusCode: StatusCodes;
